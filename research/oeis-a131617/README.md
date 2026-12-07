@@ -57,3 +57,9 @@ The [four Lean lemmas](A131617DigitFrequency.lean) prove the arithmetic of repea
 Independent macOS and Windows scans agreed on the complete rightmost-five histogram in every one-billion-exponent interval from 50,000,000,001 through 100,000,000,000. The greatest zero-based position in this extension is 245, attained exactly once at exponent 94,173,046,165. [Source and report](interval-certificates) · [50 kernel-checked witnesses](A131617IntervalCertificates.lean) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalCertificates.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalCertificates.pdf)
 
 The [standalone proof of the small-remainder step](pending-step/oeis-a131617.R2.H1.lean) compiled on Windows against the exact parent proposed in [official PR 220695](https://github.com/lefttosolve2/open-math-agents/pull/220695). The audit reported only propext, Classical.choice and Quot.sound for OMA.solution. The parent's merge into official main is the prerequisite for filing that child.
+
+## Leading digits conditional on low places omitting five
+
+For any interval of $N$ exponents, conditioning on the absence of five in places 4 through $m+3$ of $3^k$ preserves the limiting Benford distribution of its significand, uniformly for $10^m\le N^{7/5}$. The exceptional count in any such interval is $O(N^{0.934526})$. The proof combines the exponent Fourier transform with an exact weighted transfer estimate and Matveev's theorem.
+
+[Five Lean lemmas](A131617LeadingTrailing.lean) establish the rectangular block permutation and the digit energies. The [transfer certificate](counting/transfer_bound.py) checks every inequality with integers and rational arithmetic. [English paper](https://github.com/mohui666/math/blob/main/preprints/en/A131617LeadingTrailing.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617LeadingTrailing.pdf)
