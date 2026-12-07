@@ -25,3 +25,11 @@ py -3 -X utf8 scripts/check_proofs.py A131617SparseExponents
 ```
 
 [Lean file](A131617SparseExponents.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617SparseExponents.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617SparseExponents.pdf)
+
+## Three and four nonzero positions
+
+Every $k>91$ with at most four nonzero decimal digits yields a power of three containing a five. The three-term stable-block theorem, its finite reduction and the digit-inheritance identity are in [A131617ThreeDigits.lean](A131617ThreeDigits.lean). The remaining bounded three-term assertions are certified by [two independent integer programs](three-digits). Their partitions have 10,776,636 and 9,327,996 terminal cases. The four-term [GMP replay](four-digits/verify.cpp) checks 977,713,722 terminal cases after treating all unbounded gaps by the stable-block and inheritance lemmas. [Proof and instructions](https://github.com/mohui666/math/tree/main/computations/A131617FourDigits) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617ThreeDigits.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617ThreeDigits.pdf)
+
+## Long suffixes without five
+
+For every positive $v$ there is an exponent $10^{5v+3}\le k<10^{7v+4}$ for which the lowest $10v+5$ decimal places of $3^k$ have no five. In particular, arbitrarily large exponents evade any suffix test that inspects their own decimal length plus a fixed constant. The proof is a pigeonhole argument with restricted decimal words and is fully checked in Lean. [A131617DeepSuffix.lean](A131617DeepSuffix.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617DeepSuffix.pdf)
