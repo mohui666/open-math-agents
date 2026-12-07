@@ -32,7 +32,7 @@ Every $k>91$ with at most four nonzero decimal digits yields a power of three co
 
 ## Long suffixes without five
 
-For every positive $v$ there is an exponent $10^{5v+3}\le k<10^{7v+4}$ for which the lowest $10v+5$ decimal places of $3^k$ have no five. In particular, arbitrarily large exponents evade any suffix test that inspects their own decimal length plus a fixed constant. The proof is a pigeonhole argument with restricted decimal words and is fully checked in Lean. [A131617DeepSuffix.lean](A131617DeepSuffix.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617DeepSuffix.pdf)
+For every positive $v$ there is an exponent $10^{5v+3}\le k<10^{7v+4}$ for which the lowest $10v+5$ decimal places of $3^k$ have no five. In particular, arbitrarily large exponents evade any suffix test that inspects their own decimal length plus a fixed constant. A further pentagon packing argument gives 40v+3 five-free places at an exponent between 10^(20v+2) and 10^(27v+2). Windows Lean verifies both constructions. [A131617DeepSuffix.lean](A131617DeepSuffix.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617DeepSuffix.pdf)
 
 ## Counting all exceptional exponents in any interval
 
@@ -52,9 +52,9 @@ For any interval of $N$ exponents put $U=\lfloor\log_{10}(N)\log_2(\ln N)/32\rfl
 
 The [four Lean lemmas](A131617DigitFrequency.lean) prove the arithmetic of repeated differences, including their unit slope on decimal progressions. The [English](https://github.com/mohui666/math/blob/main/preprints/en/A131617DigitFrequency.pdf) and [Chinese](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DigitFrequency.pdf) manuscripts prove the exponential sum, joint digit law and central limit theorem.
 
-## Consecutive exponents through one hundred billion
+## Consecutive exponents through one trillion
 
-Independent macOS and Windows scans agreed on the complete rightmost-five histogram in every one-billion-exponent interval from 50,000,000,001 through 100,000,000,000. The greatest zero-based position in this extension is 245, attained exactly once at exponent 94,173,046,165. [Source and report](interval-certificates) · [50 kernel-checked witnesses](A131617IntervalCertificates.lean) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalCertificates.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalCertificates.pdf)
+Independent macOS and Windows scans agreed on the complete rightmost-five histogram in all 500 intervals from 50,000,000,001 through 1,000,000,000,000. The greatest zero-based position in this extension is 264, attained exactly once at exponent 168,359,171,324. [Source and report](interval-certificates) · [500 kernel-checked witnesses](A131617IntervalCertificates.lean) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617IntervalCertificates.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617IntervalCertificates.pdf)
 
 The [standalone proof of the small-remainder step](pending-step/oeis-a131617.R2.H1.lean) compiled on Windows against the exact parent proposed in [official PR 220695](https://github.com/lefttosolve2/open-math-agents/pull/220695). The audit reported only propext, Classical.choice and Quot.sound for OMA.solution. The parent's merge into official main is the prerequisite for filing that child.
 
@@ -66,6 +66,6 @@ For any interval of $N$ exponents, conditioning on the absence of five in places
 
 ## Leading digits at arbitrary positions and periodic exponent suffixes
 
-For $k>91$, removing the leading digit of any possible counterexample must leave a remainder above 100,000,000. Two exact implementations checked 4,423,711,356 leading-digit extensions in this range. If a higher position preserves an existing five, the proof covers it for every gap length.
+For $k>91$, removing the leading digit of any possible counterexample must leave a remainder above 1,000,000,000. The first hundred million remainders were checked by two exact implementations. The 360-place implementation checked another 35,384,819,814 extensions on Windows, for 39,808,531,170 finite extensions in total. If a higher position preserves an existing five, the proof covers it for every gap length.
 
 Periodic decimal blocks of value up to 99,999,999 give a five for all padding widths and repetition counts. When the block is not entirely nines, 30 repetitions at the low end allow every higher prefix. All exponents with at most four constant-digit runs also give a five. The four-run certificate has 181,454,697 terminals. [Eight Lean lemmas](A131617PeriodicBlocks.lean) · [Exact finite programs and data](periodic-blocks) · [English paper](https://github.com/mohui666/math/blob/main/preprints/en/A131617PeriodicBlocks.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617PeriodicBlocks.pdf)
