@@ -33,3 +33,9 @@ Every $k>91$ with at most four nonzero decimal digits yields a power of three co
 ## Long suffixes without five
 
 For every positive $v$ there is an exponent $10^{5v+3}\le k<10^{7v+4}$ for which the lowest $10v+5$ decimal places of $3^k$ have no five. In particular, arbitrarily large exponents evade any suffix test that inspects their own decimal length plus a fixed constant. The proof is a pigeonhole argument with restricted decimal words and is fully checked in Lean. [A131617DeepSuffix.lean](A131617DeepSuffix.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DeepSuffix.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617DeepSuffix.pdf)
+
+## Counting all exceptional exponents in any interval
+
+For an interval of $N$ consecutive nonnegative exponents, the number for which $3^k$ has no decimal five is at most $C N^\beta$, where $C$ is absolute, $\alpha=\log_{10}9$, $\rho=1+\log_{10}(127/50)$ and $\beta=\rho/(\rho+2-2\alpha)=0.9388411395\ldots$. In particular every sufficiently long such interval contains a run of at least a constant times $N^{1-\beta}$ consecutive exponents whose powers all contain five.
+
+[Six arithmetic lemmas](A131617DecimalLift.lean) establish the decimal block map, its bijection and slope multiplicities. The [exact rational computation](counting/fourier_bound.py) bounds the one-digit Fourier mask. The remaining counting argument is given in the [Chinese manuscript](https://github.com/mohui666/math/blob/main/preprints/zh/A131617DecimalLift.pdf) and [English manuscript](https://github.com/mohui666/math/blob/main/preprints/en/A131617DecimalLift.pdf). Individual exceptions above 91 are still open.
