@@ -1,4 +1,5 @@
 import Proofs.A131617DecimalLift
+import Proofs.A131617SparseExponents
 
 /-! Arithmetic underlying the joint leading/trailing digit estimates. -/
 namespace A131617LeadingTrailing
@@ -43,5 +44,28 @@ theorem mask_energies : energy 2=41 ∧ energy 5=17 ∧ energy 10=9 := by decide
 theorem mask_energy_le (s : ℕ) (hs : s ∣ 10) (h : 1 < s) : energy s ≤ 41 := by
   have le := Nat.le_of_dvd (by decide : 0 < 10) hs
   interval_cases s <;> decide
+
+/-- Exponents with the same low m+3 places agree in the low m+4 places of their powers. -/
+theorem power_class (m x y : ℕ) (same : x ≡ y [MOD 10^(m+3)]) :
+    3^x ≡ 3^y [MOD 10^(m+4)] := by
+  let P := 10^(m+3)
+  let M := 10^(m+4)
+  have per : 3^P ≡ 1 [MOD M] := by
+    obtain ⟨z,h⟩ := A131617SparseExponents.period (m+1)
+    change 3^(10^(m+3)) ≡ 1 [MOD 10^(m+4)]
+    rw [show m+3=2+(m+1) by omega,h,show 3+(m+1)=m+4 by omega]
+    exact Nat.add_mul_mod_self_left _ _ _
+  have low (n : ℕ) : 3^n ≡ 3^(n%P) [MOD M] := by
+    calc
+      3^n = 3^(n%P)*(3^P)^(n/P) := by rw [←pow_mul,←pow_add,Nat.mod_add_div]
+      _ ≡ 3^(n%P)*1^(n/P) [MOD M] := (per.pow _).mul_left _
+      _ = 3^(n%P) := by simp
+  have eq : x%P=y%P := same
+  exact (low x).trans (eq ▸ (low y).symm)
+
+/-- The rational comparison used for neighborhoods of relative digit radius one percent. -/
+theorem edit_cost :
+    (506:ℕ)^3*101^2000*1800^20*501^2000*500^4*9^1994 <
+      25^3*100^2000*500^2000*10^1994 := by decide +kernel
 
 end A131617LeadingTrailing
