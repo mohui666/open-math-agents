@@ -185,3 +185,154 @@ theorem deeper_than_exponent (L K : ℕ) : ∃ k : ℕ, K < k ∧
   exact ⟨k,big,fun p hp => avoid p (by dsimp [v] at *;omega)⟩
 
 end A131617DeepSuffix
+
+namespace A131617Pentagon
+open scoped BigOperators
+
+def apart (a b : Fin 5) : Prop :=
+  (a.val+5-b.val)%5=2 ∨ (a.val+5-b.val)%5=3
+instance (a b : Fin 5) : Decidable (apart a b) := inferInstanceAs (Decidable (_ ∨ _))
+
+def kernel (a b : Fin 5) : ℤ :=
+  match (a.val+5-b.val)%5 with
+  | 0 => 77
+  | 1 | 4 => 44
+  | _ => -8
+
+private theorem rows : (∀ a, ∑ z, kernel a z=149) ∧
+    (∀ a, ∑ z, kernel a z*kernel a z=9929) ∧
+    (∀ a b, apart a b → ∑ z, kernel a z*kernel b z=0) := by decide +kernel
+
+private def feature {w : ℕ} (a v : Fin w → Fin 5) : ℤ := ∏ i, kernel (a i) (v i)
+
+private theorem feature_sum {w : ℕ} (a : Fin w → Fin 5) :
+    ∑ z, feature a z=149^w := by
+  unfold feature
+  rw [← Fintype.prod_sum]
+  simp only [rows.1,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+
+private theorem feature_pair {w : ℕ} (a b : Fin w → Fin 5) :
+    ∑ z, feature a z*feature b z=∏ i, ∑ t, kernel (a i) t*kernel (b i) t := by
+  rw [Fintype.prod_sum]
+  simp only [feature,Finset.prod_mul_distrib]
+
+private theorem feature_self {w : ℕ} (a : Fin w → Fin 5) :
+    ∑ z, feature a z*feature a z=9929^w := by
+  rw [feature_pair]
+  simp only [rows.2.1,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
+
+private theorem feature_zero {w : ℕ} (a b : Fin w → Fin 5) (h : ∃ i,apart (a i) (b i)) :
+    ∑ z,feature a z*feature b z=0 := by
+  obtain ⟨i,hi⟩ := h
+  rw [feature_pair]
+  exact Finset.prod_eq_zero (Finset.mem_univ i) (rows.2.2 _ _ hi)
+
+theorem packing {N w : ℕ} (word : Fin N → Fin w → Fin 5)
+    (different : ∀ a b, a≠b → ∃ i, apart (word a i) (word b i)) :
+    N*22201^w ≤ 49645^w := by
+  classical
+  let f := fun z => ∑ i, feature (word i) z
+  have linear : ∑ z, f z=(N:ℤ)*149^w := by
+    dsimp only [f]
+    rw [Finset.sum_comm]
+    simp only [feature_sum,Finset.sum_const,Finset.card_univ,Fintype.card_fin,nsmul_eq_mul]
+  have energy : ∑ z, (f z)^2=(N:ℤ)*9929^w := by
+    calc
+      _ = ∑ z, ∑ i, ∑ j, feature (word i) z*feature (word j) z := by
+        simp only [f,pow_two,Finset.sum_mul,Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro z _
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        exact mul_comm _ _
+      _ = ∑ i, ∑ j, ∑ z, feature (word i) z*feature (word j) z := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro i _
+        exact Finset.sum_comm
+      _ = ∑ _i : Fin N, (9929:ℤ)^w := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [Finset.sum_eq_single i]
+        · exact feature_self _
+        · intro j _ hj
+          exact feature_zero _ _ (different i j (Ne.symm hj))
+        · simp
+      _ = _ := by simp
+  have cs := Finset.sum_mul_sq_le_sq_mul_sq (R:=ℤ) Finset.univ
+    (fun _ : Fin w → Fin 5 => (1:ℤ)) f
+  have bound : ((N:ℤ)*149^w)^2 ≤ (5:ℤ)^w*((N:ℤ)*9929^w) := by
+    simpa [linear,energy,Fintype.card_fun] using cs
+  have product : (49645:ℤ)^w=(5:ℤ)^w*9929^w := by rw [←mul_pow]; rfl
+  have square : (22201:ℤ)^w=((149:ℤ)^w)^2 := by
+    calc
+      _ = ((149:ℤ)^2)^w := by rfl
+      _ = _ := by rw [←pow_mul 149 2 w,←pow_mul 149 w 2,Nat.mul_comm 2 w]
+  have key : (N:ℤ)*((N:ℤ)*22201^w) ≤ (N:ℤ)*49645^w := by
+    rw [product,square]
+    nlinarith only [bound]
+  by_cases positive : 0<N
+  · exact_mod_cast (le_of_mul_le_mul_left key (by exact_mod_cast positive : (0:ℤ)<N))
+  · simp [show N=0 by omega]
+
+private def bucket (x p : ℕ) : Fin 5 :=
+  ⟨(x/10^p%10)/2, by have := Nat.mod_lt (x/10^p) (by decide : 0<10); omega⟩
+
+private theorem addition_apart (x z p : ℕ) (hit : z/10^p%10=5) :
+    apart (bucket (x+z) p) (bucket x p) := by
+  unfold apart bucket
+  dsimp only
+  rw [Nat.add_div (by positivity : 0 < (10:ℕ)^p)]
+  split <;> omega
+
+private theorem apart_symmetric : ∀ a b, apart a b → apart b a := by decide +kernel
+
+/-- Every integer has a short positive multiple avoiding five in a prescribed low block. -/
+theorem short_multiple (n v : ℕ) (hv : 0 < v) :
+    ∃ u : ℕ, 0 < u ∧ u ≤ 10^(7*v) ∧ ∀ p < 20*v, (u*n)/10^p%10 ≠ 5 := by
+  by_contra! no
+  let N := 10^(7*v)+1
+  let word := fun (i : Fin N) (p : Fin (20*v)) => bucket (i.val*n) p.val
+  have forward (i j : Fin N) (lt : i < j) :
+      ∃ p, apart (word j p) (word i p) := by
+    have ij : i.val < j.val := lt
+    have jlim : j.val < 10^(7*v)+1 := j.isLt
+    obtain ⟨p,lp,hit⟩ := no (j.val-i.val) (by omega) (by omega)
+    refine ⟨⟨p,lp⟩,?_⟩
+    change apart (bucket (j.val*n) p) (bucket (i.val*n) p)
+    have e : j.val*n=i.val*n+(j.val-i.val)*n := by rw [←Nat.add_mul]; congr 1; omega
+    rw [e]
+    exact addition_apart _ _ _ hit
+  have bound := packing word (by
+    intro i j different
+    rcases lt_or_gt_of_ne different with ij | ji
+    · obtain ⟨p,hp⟩ := forward i j ij
+      exact ⟨p,apart_symmetric _ _ hp⟩
+    · exact forward j i ji)
+  have base : (49645:ℕ)^20 < 10^7*22201^20 := by decide +kernel
+  have strict : (49645:ℕ)^(20*v) < 10^(7*v)*22201^(20*v) := by
+    simpa only [pow_mul,mul_pow] using Nat.pow_lt_pow_left base (by omega : v≠0)
+  have weak : 10^(7*v)*22201^(20*v) ≤ N*22201^(20*v) :=
+    Nat.mul_le_mul_right _ (Nat.le_succ _)
+  omega
+
+end A131617Pentagon
+
+namespace A131617DeepSuffix
+
+/-- Tensor packing gives arbitrarily long five-free suffixes with a 40/27 length ratio. -/
+theorem pentagon_suffix (v : ℕ) (hv : 0 < v) :
+    ∃ k : ℕ, 10^(20*v+2) ≤ k ∧ k ≤ 10^(27*v+2) ∧
+      ∀ p < 40*v+3, 3^k/10^p%10 ≠ 5 := by
+  obtain ⟨u,hu,limit,avoid⟩ := A131617Pentagon.short_multiple (A131617Stable.coefficient (20*v)) v hv
+  refine ⟨u*10^(20*v+2),Nat.le_mul_of_pos_left _ hu,?_,?_⟩
+  · rw [show 27*v+2=7*v+(20*v+2) by omega,pow_add 10 (7*v) (20*v+2)]
+    exact Nat.mul_le_mul_right _ limit
+  · intro p hp
+    apply empty_from_block (20*v) 0 u avoid p
+    change p < (20*v+0+2)+1+20*v
+    omega
+
+end A131617DeepSuffix
