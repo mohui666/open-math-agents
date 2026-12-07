@@ -26,9 +26,11 @@ py -3 -X utf8 scripts/check_proofs.py A131617SparseExponents
 
 [Lean file](A131617SparseExponents.lean) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617SparseExponents.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617SparseExponents.pdf)
 
-## Three and four nonzero positions
+## Up to five nonzero positions
 
-Every $k>91$ with at most four nonzero decimal digits yields a power of three containing a five. The three-term stable-block theorem, its finite reduction and the digit-inheritance identity are in [A131617ThreeDigits.lean](A131617ThreeDigits.lean). The remaining bounded three-term assertions are certified by [two independent integer programs](three-digits). Their partitions have 10,776,636 and 9,327,996 terminal cases. The four-term [GMP replay](four-digits/verify.cpp) checks 977,713,722 terminal cases after treating all unbounded gaps by the stable-block and inheritance lemmas. [Proof and instructions](https://github.com/mohui666/math/tree/main/computations/A131617FourDigits) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617ThreeDigits.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617ThreeDigits.pdf)
+Every $k>91$ with at most five nonzero decimal digits yields a power of three containing a five. The three-term stable-block theorem, its finite reduction and the digit-inheritance identity are in [A131617ThreeDigits.lean](A131617ThreeDigits.lean). The remaining bounded three-term assertions are certified by [two independent integer programs](three-digits). Their partitions have 10,776,636 and 9,327,996 terminal cases. The four-term [GMP replay](four-digits/verify.cpp) checks 977,713,722 terminal cases after treating all unbounded gaps by the stable-block and inheritance lemmas. [Proof and instructions](https://github.com/mohui666/math/tree/main/computations/A131617FourDigits) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617ThreeDigits.pdf) · [English proof](https://github.com/mohui666/math/blob/main/preprints/en/A131617ThreeDigits.pdf)
+
+The five-position tree checked 116,259,706,692 finite terminal cases. The two independent normalization programs agree on all 92 small-remainder cutoffs. [Five-position programs and counts](five-digits)
 
 ## Long suffixes without five
 
