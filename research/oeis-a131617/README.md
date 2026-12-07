@@ -63,3 +63,9 @@ The [standalone proof of the small-remainder step](pending-step/oeis-a131617.R2.
 For any interval of $N$ exponents, conditioning on the absence of five in places 4 through $m+3$ of $3^k$ preserves the limiting Benford distribution of its significand, uniformly for $10^m\le N^{7/5}$. The exceptional count in any such interval is $O(N^{0.934526})$. The proof combines the exponent Fourier transform with an exact weighted transfer estimate and Matveev's theorem.
 
 [Five Lean lemmas](A131617LeadingTrailing.lean) establish the rectangular block permutation and the digit energies. The [transfer certificate](counting/transfer_bound.py) checks every inequality with integers and rational arithmetic. [English paper](https://github.com/mohui666/math/blob/main/preprints/en/A131617LeadingTrailing.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617LeadingTrailing.pdf)
+
+## Leading digits at arbitrary positions and periodic exponent suffixes
+
+For $k>91$, removing the leading digit of any possible counterexample must leave a remainder above 100,000,000. Two exact implementations checked 4,423,711,356 leading-digit extensions in this range. If a higher position preserves an existing five, the proof covers it for every gap length.
+
+Periodic decimal blocks of value up to 99,999,999 give a five for all padding widths and repetition counts. When the block is not entirely nines, 30 repetitions at the low end allow every higher prefix. All exponents with at most four constant-digit runs also give a five. The four-run certificate has 181,454,697 terminals. [Eight Lean lemmas](A131617PeriodicBlocks.lean) · [Exact finite programs and data](periodic-blocks) · [English paper](https://github.com/mohui666/math/blob/main/preprints/en/A131617PeriodicBlocks.pdf) · [中文证明](https://github.com/mohui666/math/blob/main/preprints/zh/A131617PeriodicBlocks.pdf)
