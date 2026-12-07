@@ -9,23 +9,23 @@ private abbrev C : ℕ := 727166018267123490019823112848576493439314850693280080
 private def D (t : ℕ) : ℕ := 10^(68+t)
 
 -- Evaluating a residue before passing it to a second arithmetic operation keeps the kernel replay small.
-private def strictNat {α : Type} (v : ℕ) (f : ℕ → α) : α :=
+def strictNat {α : Type} (v : ℕ) (f : ℕ → α) : α :=
   match v with | 0 => f 0 | n+1 => f (n+1)
-private theorem strict_eq {α : Type} (v : ℕ) (f : ℕ → α) : strictNat v f = f v := by
+theorem strict_eq {α : Type} (v : ℕ) (f : ℕ → α) : strictNat v f = f v := by
   cases v <;> rfl
 
-private def tenPower (m : ℕ) : ℕ → ℕ
+def tenPower (m : ℕ) : ℕ → ℕ
   | 0 => 3 % m
   | i+1 => strictNat (tenPower m i) fun x => x^10 % m
 
-private theorem tenPower_spec (m i : ℕ) : tenPower m i = 3^(10^i) % m := by
+theorem tenPower_spec (m i : ℕ) : tenPower m i = 3^(10^i) % m := by
   induction i with
   | zero => simp [tenPower]
   | succ i ih =>
     rw [tenPower, strict_eq, ih, pow_succ 10 i, pow_mul]
     exact (Nat.mod_modEq _ _).pow 10
 
-private lemma linear (x n : ℕ) : ∃ z : ℕ, (1+x)^n = 1+n*x+x^2*z := by
+lemma linear (x n : ℕ) : ∃ z : ℕ, (1+x)^n = 1+n*x+x^2*z := by
   induction n with
   | zero => exact ⟨0, by simp⟩
   | succ n ih =>
@@ -41,7 +41,7 @@ private theorem lift_seed (x A B c : ℕ) (h : x % (A*B) = 1+A*c) :
     x = x % (A*B) + (A*B)*(x/(A*B)) := (Nat.mod_add_div _ _).symm
     _ = 1+A*(c+B*(x/(A*B))) := by rw [h]; ring
 
-private theorem seed_as_power (i A B c : ℕ) (h : tenPower (A*B) i = 1+A*c) :
+theorem seed_as_power (i A B c : ℕ) (h : tenPower (A*B) i = 1+A*c) :
     ∃ z : ℕ, 3^(10^i) = 1+A*(c+B*z) :=
   lift_seed _ A B c ((tenPower_spec _ i).symm.trans h)
 
@@ -124,7 +124,7 @@ private theorem place_of_has5 (w x : ℕ) (h : has5 w x = true) :
     · obtain ⟨i,hi,hd⟩ := ih _ h
       exact ⟨i+1, by omega, by simpa only [Nat.div_div_eq_div_mul, pow_succ'] using hd⟩
 
-private theorem mem_of_place (x j : ℕ) (h : x/10^j%10=5) : 5 ∈ Nat.digits 10 x := by
+theorem mem_of_place (x j : ℕ) (h : x/10^j%10=5) : 5 ∈ Nat.digits 10 x := by
   induction j generalizing x with
   | zero =>
     simp only [pow_zero,Nat.div_one] at h
@@ -147,11 +147,11 @@ private theorem mem_of_window (x p w : ℕ) (h : has5 w (x/10^p % 10^w) = true) 
   rwa [hs,pow_add 10 i,Nat.mod_mul_right_div_self,Nat.mod_mod_of_dvd _ hv,
     Nat.div_div_eq_div_mul,← pow_add] at hd
 
-private def allBelow (f : ℕ → Bool) : ℕ → Bool
+def allBelow (f : ℕ → Bool) : ℕ → Bool
   | 0 => true
   | n+1 => f n && allBelow f n
 
-private theorem all_get {f : ℕ → Bool} {n i : ℕ} (h : allBelow f n = true) (hi : i < n) : f i = true := by
+theorem all_get {f : ℕ → Bool} {n i : ℕ} (h : allBelow f n = true) (hi : i < n) : f i = true := by
   induction n with
   | zero => omega
   | succ n ih =>
@@ -160,11 +160,11 @@ private theorem all_get {f : ℕ → Bool} {n i : ℕ} (h : allBelow f n = true)
     · simpa only [e] using h.1
     · exact ih h.2 (by omega)
 
-private def walk (m : ℕ) (f : ℕ → ℕ → Bool) : ℕ → ℕ → ℕ → Bool
+def walk (m : ℕ) (f : ℕ → ℕ → Bool) : ℕ → ℕ → ℕ → Bool
   | 0, _, _ => true
   | n+1, i, x => f i x && strictNat (x^10 % m) (walk m f n (i+1))
 
-private theorem walk_get {m : ℕ} {f : ℕ → ℕ → Bool} {n i j : ℕ}
+theorem walk_get {m : ℕ} {f : ℕ → ℕ → Bool} {n i j : ℕ}
     (h : walk m f n i (tenPower m i) = true) (lo : i ≤ j) (hi : j < i+n) :
     f j (tenPower m j) = true := by
   induction n generalizing i with
@@ -201,17 +201,17 @@ private def chunkHit (z : ℕ) : Bool := (mask >>> z) % 2 == 1
 private theorem chunk_table : ∀ z : Fin 1000, chunkHit z.val = true → has5 3 z.val = true := by
   decide +kernel
 
-private def fast : ℕ → ℕ → Bool
+def fast : ℕ → ℕ → Bool
   | 0, _ => false
   | n+1, x => chunkHit (x%1000) || (x >= 1000 && strictNat (x/1000) (fast n))
 
-private theorem position_mod (x w i : ℕ) (hi : i < w) :
+theorem position_mod (x w i : ℕ) (hi : i < w) :
     (x % 10^w) / 10^i % 10 = x / 10^i % 10 := by
   obtain ⟨s,hs⟩ : ∃ s, w=i+(s+1) := ⟨w-i-1,by omega⟩
   have hd : 10 ∣ (10 : ℕ)^(s+1) := ⟨10^s,by rw [pow_succ']⟩
   rw [hs,pow_add,Nat.mod_mul_right_div_self,Nat.mod_mod_of_dvd _ hd]
 
-private theorem period (t : ℕ) : ∃ z : ℕ, 3^(10^(2+t)) = 1+10^(3+t)*z := by
+theorem period (t : ℕ) : ∃ z : ℕ, 3^(10^(2+t)) = 1+10^(3+t)*z := by
   induction t with
   | zero => exact ⟨3^100/1000, by decide⟩
   | succ t ih =>
@@ -223,7 +223,7 @@ private theorem period (t : ℕ) : ∃ z : ℕ, 3^(10^(2+t)) = 1+10^(3+t)*z := b
     rw [show 3+t=(2+t)+1 by omega,pow_succ 10 (2+t)]
     ring
 
-private theorem inherit_position (r a j p : ℕ) (hj : 2 ≤ j) (hp : p < j+1)
+theorem inherit_position (r a j p : ℕ) (hj : 2 ≤ j) (hp : p < j+1)
     (hd : 3^r/10^p%10=5) : 5 ∈ Nat.digits 10 (3^(r+a*10^j)) := by
   obtain ⟨t,rfl⟩ : ∃ t, j=2+t := ⟨j-2,by omega⟩
   obtain ⟨z,hz⟩ := period t
@@ -237,7 +237,7 @@ private theorem inherit_position (r a j p : ℕ) (hj : 2 ≤ j) (hp : p < j+1)
   rw [← position_mod _ (3+t) p hp',show _ % 10^(3+t) = _ from he,position_mod _ (3+t) p hp']
   exact hd
 
-private theorem fast_place (n x : ℕ) (h : fast n x = true) : ∃ i, x / 10^i % 10 = 5 := by
+theorem fast_place (n x : ℕ) (h : fast n x = true) : ∃ i, x / 10^i % 10 = 5 := by
   induction n generalizing x with
   | zero => simp [fast] at h
   | succ n ih =>
