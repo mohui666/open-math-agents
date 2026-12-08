@@ -6,6 +6,8 @@ For the upstream catalogue (R1.H2.R2.H4.R1.H2.R2), the public theorems
 `OrderTen.reject_triangle_keys` and `OrderTen.reject_pencil_keys` rule out
 15 and 2 keys, respectively, taking the full incidence matrix as input.
 `OrderTenWitnesses.completions` certifies the 51 explicit internal A2 solutions.
+Five charts force a row-code word of weight 16. The exterior matching lemma gives
+a necessary test on each three-secant completion.
 Indices in comments are one-based positions in the registry; support points and
 five-secants use zero-based labels. Reference: Bright et al., arXiv:2012.04715.
 -/
@@ -616,6 +618,287 @@ theorem reject_pencil_keys
     · decide
     · decide
     · decide
+
+open scoped symmDiff
+
+/-- Four sets with no triple intersections obey a pointwise parity count. -/
+theorem support_xor_three {n : Nat} (S A B C : Finset (Fin n))
+    (s19 : S.card = 19) (a11 : A.card = 11) (b11 : B.card = 11) (c11 : C.card = 11)
+    (sa : (S ∩ A).card = 5) (sb : (S ∩ B).card = 5) (sc : (S ∩ C).card = 5)
+    (ab : (A ∩ B).card = 1) (ac : (A ∩ C).card = 1) (bc : (B ∩ C).card = 1)
+    (few : ∀ p : Fin n,
+      (p ∈ S → p ∈ A → p ∉ B) ∧ (p ∈ S → p ∈ A → p ∉ C) ∧
+      (p ∈ S → p ∈ B → p ∉ C) ∧ (p ∈ A → p ∈ B → p ∉ C)) :
+    (A ∆ (B ∆ (C ∆ S))).card = 16 := by
+  let v (T : Finset (Fin n)) (p : Fin n) : Nat := if p ∈ T then 1 else 0
+  have count (T : Finset (Fin n)) : ∑ p, v T p = T.card := by simp [v]
+  have eq (p : Fin n) :
+      v (A ∆ (B ∆ (C ∆ S))) p + 2*(v (S ∩ A) p + v (S ∩ B) p + v (S ∩ C) p +
+        v (A ∩ B) p + v (A ∩ C) p + v (B ∩ C) p) = v S p + v A p + v B p + v C p := by
+    obtain ⟨h₁,h₂,h₃,h₄⟩ := few p
+    by_cases hs : p ∈ S <;> by_cases ha : p ∈ A <;> by_cases hb : p ∈ B <;> by_cases hc : p ∈ C <;>
+      simp_all [v, Finset.mem_symmDiff]
+  have total := Finset.sum_congr (s₁ := (univ : Finset (Fin n))) rfl (fun p _ => eq p)
+  simp only [Finset.sum_add_distrib, ← Finset.mul_sum, count, s19, a11, b11, c11, sa, sb, sc,
+    ab, ac, bc] at total
+  omega
+
+/-- Three five-secants with their three pairwise intersections outside S give a
+weight-16 symmetric difference with S. This implication still applies when the
+three rows or the support are relabelled. -/
+theorem weight16_of_missing_triangle (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (a : Fin 3 ↪ Fin 111) (size : S.card = 19)
+    (rows : ∀ l, (univ.filter fun p => I l p = true).card = 11)
+    (rp : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (ha : ∀ t, (S.filter fun p => I (a t) p = true).card = 5)
+    (degree : ∀ x,
+      (univ.filter fun l => (S.filter fun z => I l z = true).card = 3 ∧ I l x = true).card +
+      2*(univ.filter fun l => (S.filter fun z => I l z = true).card = 5 ∧ I l x = true).card =
+        if x ∈ S then 9 else 4)
+    (missing : ∀ i j, i ≠ j → ∀ p ∈ S, I (a i) p = true → I (a j) p ≠ true) :
+    let line := fun t : Fin 3 => univ.filter fun p => I (a t) p = true
+    (line 0 ∆ (line 1 ∆ (line 2 ∆ S))).card = 16 := by
+  classical
+  let line := fun t : Fin 3 => univ.filter fun p => I (a t) p = true
+  have hp {t p} : p ∈ line t ↔ I (a t) p = true := by simp [line]
+  have row (t) : (line t).card = 11 := rows _
+  have sec (t) : (S ∩ line t).card = 5 := by
+    have eq : S ∩ line t = S.filter fun p => I (a t) p = true := by ext p; simp [hp]
+    exact eq ▸ ha t
+  have pair (i j) (ne : i ≠ j) : (line i ∩ line j).card = 1 := by
+    obtain ⟨p,on,unique⟩ := rp (a i) (a j) (fun h => ne (a.injective h))
+    apply card_eq_one.mpr
+    refine ⟨p, ?_⟩
+    ext q
+    simp only [mem_inter,hp,mem_singleton]
+    exact ⟨fun h => unique q h,fun h => h ▸ on⟩
+  apply support_xor_three S (line 0) (line 1) (line 2) size (row 0) (row 1) (row 2)
+    (sec 0) (sec 1) (sec 2) (pair 0 1 (by decide)) (pair 0 2 (by decide)) (pair 1 2 (by decide))
+  intro p
+  simp only [hp]
+  refine ⟨fun hs => missing 0 1 (by decide) p hs,fun hs => missing 0 2 (by decide) p hs,
+    fun hs => missing 1 2 (by decide) p hs, ?_⟩
+  intro h₀ h₁ h₂
+  have out : p ∉ S := fun hs => missing 0 1 (by decide) p hs h₀ h₁
+  let heavy := univ.filter fun l => (S.filter fun z => I l z = true).card = 5 ∧ I l p = true
+  have sub : univ.image a ⊆ heavy := by
+    intro l hl
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hl
+    apply mem_filter.mpr
+    refine ⟨mem_univ _,ha i,?_⟩
+    fin_cases i <;> assumption
+  have lower := card_le_card sub
+  rw [card_image_of_injective _ a.injective, card_univ, Fintype.card_fin] at lower
+  have upper := degree p
+  rw [if_neg out] at upper
+  dsimp [heavy] at lower
+  omega
+
+/-- The binary row code consists of symmetric differences of lists of rows.
+Prepending three rows implements addition of their binary incidence vectors. -/
+theorem row_code_contains_weight16 {n : Nat} (row : Fin n → Finset (Fin n)) (S : Finset (Fin n))
+    (support : ∃ L : List (Fin n), L.foldr (fun i T => row i ∆ T) ∅ = S)
+    (a b c : Fin n) (weight : (row a ∆ (row b ∆ (row c ∆ S))).card = 16) :
+    ∃ L : List (Fin n), (L.foldr (fun i T => row i ∆ T) ∅).card = 16 := by
+  obtain ⟨L,rfl⟩ := support
+  exact ⟨a :: b :: c :: L,weight⟩
+
+/-- Lift three missing heavy-row pairs from a labelled certificate to the full plane. -/
+theorem weight16_of_chart
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (a : Fin 6 ↪ Fin 111) (s : Fin 19 ↪ Fin 111)
+    (size : S.card = 19) (incl : ∀ j, s j ∈ S)
+    (join : ∀ p q, p ≠ q → ∃! l, I l p = true ∧ I l q = true)
+    (rows : ∀ l, (univ.filter fun p => I l p = true).card = 11)
+    (rp : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (ha : ∀ i, (S.filter fun p => I (a i) p = true).card = 5)
+    (degree : ∀ x,
+      (univ.filter fun l => (S.filter fun z => I l z = true).card = 3 ∧ I l x = true).card +
+      2*(univ.filter fun l => (S.filter fun z => I l z = true).card = 5 ∧ I l x = true).card =
+        if x ∈ S then 9 else 4)
+    (k : Nat) (W : List Nat) (e : Equiv.Perm (Fin 6))
+    (rep : let C := fun j : Fin 19 => univ.filter fun i => I (a i) (s j) = true
+      ((univ.filter fun j => 2 ≤ (C j).card).image C) =
+        (univ.filter fun m : Fin 64 => k.testBit m.val).image
+          (fun m => (univ.filter fun i : Fin 6 => m.val.testBit i.val).image e))
+    (cert : let D := fun p : Fin 19 => univ.filter fun i : Fin 6 => (W.getD p.val 0).testBit i.val
+      (univ.filter fun j => 2 ≤ (D j).card).image D =
+        (univ.filter fun m : Fin 64 => k.testBit m.val).image
+          (fun m => univ.filter fun i : Fin 6 => m.val.testBit i.val) ∧
+      (∀ i, (univ.filter fun j => i ∈ D j).card = 5) ∧
+      (∀ i j, 2 ≤ (D i).card → D i = D j → i = j) ∧
+      ∀ p q, W.getD p.val 0 &&& W.getD q.val 0 = 0 ↔ Disjoint (D p) (D q))
+    (E : Fin 3 ↪ Fin 6)
+    (bits : ∀ i j, i ≠ j → ∀ p : Fin 19,
+      (W.getD p.val 0).testBit (E i).val = true → (W.getD p.val 0).testBit (E j).val ≠ true) :
+    let line := fun l : Fin 111 => univ.filter fun p => I l p = true
+    ∃ i j l : Fin 111, (line i ∆ (line j ∆ (line l ∆ S))).card = 16 := by
+  classical
+  let C := fun j : Fin 19 => univ.filter fun i => I (a i) (s j) = true
+  have row5 (i : Fin 6) : (univ.filter fun j => i ∈ C j).card = 5 := by
+    simpa [C] using (count_section I S s size incl (a i)).trans (ha i)
+  have meet (p q : Fin 19) (ne : p ≠ q) : (C p ∩ C q).card ≤ 1 := by
+    apply card_le_one.mpr
+    intro i hi j hj
+    have atBoth (z : Fin 6) (hz : z ∈ C p ∩ C q) : I (a z) (s p) = true ∧ I (a z) (s q) = true := by
+      simpa [C] using hz
+    exact a.injective ((join _ _ (fun eq => ne (s.injective eq))).unique (atBoth i hi) (atBoth j hj))
+  obtain ⟨f,labels,_⟩ := align_chart C e k W row5 meet rep cert
+  let b : Fin 3 ↪ Fin 111 := E.trans (e.toEmbedding.trans a)
+  let u : Fin 19 ↪ Fin 111 := f.toEmbedding.trans s
+  have inc (p : Fin 19) (i : Fin 3) : I (b i) (u p) = true ↔ (W.getD p.val 0).testBit (E i).val = true := by
+    simpa [C,b,u] using labels p (E i)
+  refine ⟨b 0,b 1,b 2,weight16_of_missing_triangle I S b size rows rp (fun i => ha _) degree ?_⟩
+  intro i j ne x hx ix jx
+  have hx' : x ∈ univ.image u := by rw [covers_finset u S size (fun z => incl (f z))]; exact hx
+  obtain ⟨p,_,rfl⟩ := mem_image.mp hx'
+  exact bits i j ne p ((inc p i).mp ix) ((inc p j).mp jx)
+
+/-- Registry entries 6, 7, 31, 34 and 57 force a support of weight 16
+obtained by adding three five-secants to S in the binary row code. -/
+theorem weight16_keys
+    (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111))
+    (a : Fin 6 ↪ Fin 111) (s : Fin 19 ↪ Fin 111)
+    (size : S.card = 19) (incl : ∀ j, s j ∈ S)
+    (join : ∀ p q, p ≠ q → ∃! l, I l p = true ∧ I l q = true)
+    (rows : ∀ l, (univ.filter fun p => I l p = true).card = 11)
+    (rp : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (ha : ∀ i, (S.filter fun p => I (a i) p = true).card = 5)
+    (degree : ∀ x,
+      (univ.filter fun l => (S.filter fun z => I l z = true).card = 3 ∧ I l x = true).card +
+      2*(univ.filter fun l => (S.filter fun z => I l z = true).card = 5 ∧ I l x = true).card =
+        if x ∈ S then 9 else 4)
+    (k : Nat) (e : Equiv.Perm (Fin 6))
+    (rep : let C := fun j : Fin 19 => univ.filter fun i => I (a i) (s j) = true
+      ((univ.filter fun j => 2 ≤ (C j).card).image C) =
+        (univ.filter fun m : Fin 64 => k.testBit m.val).image
+          (fun m => (univ.filter fun i : Fin 6 => m.val.testBit i.val).image e))
+    (listed : k ∈ ([0x600161668, 0x1600161668, 0x1011200060668, 0x100201120668, 0x11401144228] : List Nat)) :
+    let line := fun l : Fin 111 => univ.filter fun p => I l p = true
+    ∃ i j l : Fin 111, (line i ∆ (line j ∆ (line l ∆ S))).card = 16 := by
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at listed
+  rcases listed with rfl | rfl | rfl | rfl | rfl
+  · let v : Fin 3 → Fin 6 := ![3, 4, 5]
+    let E : Fin 3 ↪ Fin 6 := ⟨v, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd eq (by decide)⟩
+    exact weight16_of_chart I S a s size incl join rows rp ha degree _ [3, 5, 6, 9, 10, 12, 17, 18, 20, 33, 34, 4, 8, 8, 16, 16, 32, 32, 32] e rep (by decide) E (by decide)
+  · let v : Fin 3 → Fin 6 := ![3, 4, 5]
+    let E : Fin 3 ↪ Fin 6 := ⟨v, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd eq (by decide)⟩
+    exact weight16_of_chart I S a s size incl join rows rp ha degree _ [3, 5, 6, 9, 10, 12, 17, 18, 20, 33, 34, 36, 8, 8, 16, 16, 32, 32, 0] e rep (by decide) E (by decide)
+  · let v : Fin 3 → Fin 6 := ![2, 3, 4]
+    let E : Fin 3 ↪ Fin 6 := ⟨v, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd eq (by decide)⟩
+    exact weight16_of_chart I S a s size incl join rows rp ha degree _ [3, 5, 6, 9, 10, 17, 18, 33, 36, 40, 48, 2, 4, 4, 8, 8, 16, 16, 32] e rep (by decide) E (by decide)
+  · let v : Fin 3 → Fin 6 := ![1, 4, 5]
+    let E : Fin 3 ↪ Fin 6 := ⟨v, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd eq (by decide)⟩
+    exact weight16_of_chart I S a s size incl join rows rp ha degree _ [3, 5, 6, 9, 10, 17, 20, 24, 33, 44, 2, 2, 4, 8, 16, 16, 32, 32, 32] e rep (by decide) E (by decide)
+  · let v : Fin 3 → Fin 6 := ![0, 4, 5]
+    let E : Fin 3 ↪ Fin 6 := ⟨v, by
+      intro i j eq
+      fin_cases i <;> fin_cases j <;> first | rfl | exact absurd eq (by decide)⟩
+    exact weight16_of_chart I S a s size incl join rows rp ha degree _ [3, 5, 9, 14, 18, 20, 24, 34, 36, 40, 1, 1, 2, 4, 8, 16, 16, 32, 32] e rep (by decide) E (by decide)
+
+/-- At an exterior point on a five-secant and a three-secant, the profile
+forces exactly one five-secant and two three-secants. Pairing the latter at
+their intersection with the fixed five-secant gives a fixed-point-free involution
+of the three-secants that miss it inside the support. -/
+theorem exterior_matching (I : Fin 111 → Fin 111 → Bool) (S : Finset (Fin 111)) (h : Fin 111)
+    (rp : ∀ l m, l ≠ m → ∃! p, I l p = true ∧ I m p = true)
+    (heavy : (S.filter fun z => I h z = true).card = 5)
+    (degree : ∀ x,
+      (univ.filter fun l => (S.filter fun z => I l z = true).card = 3 ∧ I l x = true).card +
+      2*(univ.filter fun l => (S.filter fun z => I l z = true).card = 5 ∧ I l x = true).card =
+        if x ∈ S then 9 else 4) :
+    let T := fun l : Fin 111 => S.filter fun z => I l z = true
+    let J := {l : Fin 111 // (T l).card = 3 ∧ Disjoint (T l) (T h)}
+    ∃ f : J → J, (∀ t, f (f t) = t) ∧ (∀ t, f t ≠ t) ∧
+      ∀ t, Disjoint (T t.val) (T (f t).val) := by
+  classical
+  let T := fun l : Fin 111 => S.filter fun z => I l z = true
+  let J := {l : Fin 111 // (T l).card = 3 ∧ Disjoint (T l) (T h)}
+  let R := fun t u : J => t ≠ u ∧ ∃ x, x ∉ S ∧ I h x = true ∧ I t.val x = true ∧ I u.val x = true
+  have heavy' : (T h).card = 5 := heavy
+  have different (t : J) : h ≠ t.val := by
+    intro eq
+    have sz := t.property.1
+    rw [← eq] at sz
+    omega
+  have separate {l m x : Fin 111} (ne : l ≠ m) (outside : x ∉ S) (lx : I l x = true) (mx : I m x = true) :
+      Disjoint (T l) (T m) := by
+    apply disjoint_left.mpr
+    intro p ip jp
+    have eq := (rp l m ne).unique (show I l p = true ∧ I m p = true from ⟨(mem_filter.mp ip).2,(mem_filter.mp jp).2⟩) ⟨lx,mx⟩
+    exact outside (eq ▸ (mem_filter.mp ip).1)
+  have paired (t : J) : ∃! u : J, R t u := by
+    obtain ⟨x,⟨hx,tx⟩,_⟩ := rp h t.val (different t)
+    have outside : x ∉ S := fun hs => disjoint_left.mp t.property.2 (mem_filter.mpr ⟨hs,tx⟩) (mem_filter.mpr ⟨hs,hx⟩)
+    let M := univ.filter fun m => (T m).card = 3 ∧ I m x = true
+    let H := univ.filter fun m => (T m).card = 5 ∧ I m x = true
+    have hH : h ∈ H := mem_filter.mpr ⟨mem_univ _,heavy',hx⟩
+    have tM : t.val ∈ M := mem_filter.mpr ⟨mem_univ _,t.property.1,tx⟩
+    have bound : M.card + 2 * H.card = 4 := by simpa [M,H,T,outside] using degree x
+    have mp := card_pos.mpr ⟨_,tM⟩
+    have hp := card_pos.mpr ⟨_,hH⟩
+    have one : (M.erase t.val).card = 1 := by rw [card_erase_of_mem tM]; omega
+    obtain ⟨v,ev⟩ := card_eq_one.mp one
+    have ve : v ∈ M.erase t.val := ev ▸ mem_singleton_self v
+    have vt := (mem_erase.mp ve).1
+    obtain ⟨v3,vx⟩ := (mem_filter.mp (mem_erase.mp ve).2).2
+    have vh : v ≠ h := by intro eq; rw [eq] at v3; omega
+    let u : J := ⟨v,v3,separate vh outside vx hx⟩
+    refine ⟨u, ⟨fun eq => vt (congrArg Subtype.val eq).symm, x, outside, hx, tx, vx⟩, ?_⟩
+    intro b hb
+    obtain ⟨ne,y,_,hy,ty,by'⟩ := hb
+    have eq := (rp h t.val (different t)).unique (show I h y = true ∧ I t.val y = true from ⟨hy,ty⟩) ⟨hx,tx⟩
+    have bm : b.val ∈ M.erase t.val := mem_erase.mpr
+      ⟨fun z => ne (Subtype.ext z.symm), mem_filter.mpr ⟨mem_univ _,b.property.1, eq ▸ by'⟩⟩
+    apply Subtype.ext
+    exact mem_singleton.mp (ev ▸ bm)
+  choose f hf using fun t => (paired t).exists
+  refine ⟨f, ?_, fun t => (hf t).1.symm, ?_⟩
+  · intro t
+    obtain ⟨ne,x,out,hx,tx,fx⟩ := hf t
+    exact (paired (f t)).unique (hf (f t)) ⟨ne.symm,x,out,hx,fx,tx⟩
+  · intro t
+    obtain ⟨ne,x,out,_,tx,fx⟩ := hf t
+    exact separate (fun eq => ne (Subtype.ext eq)) out tx fx
+
+/-- Converting a toggled incidence support back to the binary row sum used by the upstream
+weight-16 statement. Each toggle adds one coefficient modulo two. -/
+theorem binary_weight16_of_support {n : Nat} (I : Fin n → Fin n → Bool) (S : Finset (Fin n))
+    (a : Fin n → ZMod 2)
+    (support : S = univ.filter fun p => (∑ l, a l * (if I l p = true then 1 else 0)) ≠ 0)
+    (i j k : Fin n)
+    (weight : let line := fun l => univ.filter fun p => I l p = true
+      (line i ∆ (line j ∆ (line k ∆ S))).card = 16) :
+    ∃ b : Fin n → ZMod 2, hammingNorm (fun p => ∑ l, b l * (if I l p = true then 1 else 0)) = 16 := by
+  let entry (l p : Fin n) : ZMod 2 := if I l p = true then 1 else 0
+  let val (b : Fin n → ZMod 2) (p : Fin n) := ∑ l, b l * entry l p
+  let supp (b : Fin n → ZMod 2) := univ.filter fun p => val b p ≠ 0
+  let line (l : Fin n) := univ.filter fun p => I l p = true
+  let toggle (b : Fin n → ZMod 2) (r : Fin n) := fun l => b l + (if r = l then 1 else 0)
+  have toggle_val (b : Fin n → ZMod 2) (r p : Fin n) :
+      val (toggle b r) p = val b p + entry r p := by
+    simp [val, toggle, add_mul, Finset.sum_add_distrib, ite_mul]
+  have toggle_supp (b : Fin n → ZMod 2) (r : Fin n) : supp (toggle b r) = line r ∆ supp b := by
+    ext p
+    simp only [supp, line, Finset.mem_filter, Finset.mem_univ, true_and,
+      Finset.mem_symmDiff, toggle_val]
+    generalize val b p = x
+    have two : (1 : ZMod 2) + 1 = 0 := rfl
+    have splitx : x = 0 ∨ x = 1 := by fin_cases x <;> first | exact Or.inl rfl | exact Or.inr rfl
+    rcases splitx with hx | hx <;> cases h : I r p <;> simp [entry, h, hx, two]
+  refine ⟨toggle (toggle (toggle a k) j) i, ?_⟩
+  change (supp (toggle (toggle (toggle a k) j) i)).card = 16
+  change S = supp a at support
+  rw [toggle_supp, toggle_supp, toggle_supp, ← support]
+  exact weight
 
 end OrderTen
 

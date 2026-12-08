@@ -1,7 +1,7 @@
 # Erdős 723 · 十阶射影平面
 
-在十阶平面的原始权重 19 码字分支中，六条五割线在支撑集上的关联有 66 种代表元。15 种无法排出 37 条三割线，另外 51 种各有一个内部排法。第 2、7 种虽有内部排法，外部交点会让一个支撑点需要三条非三割线，而它只有两条可用。这两项检验共排除 17 种，留下 49 种。序号采用上游列表的顺序，从 1 开始。[官方题目](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11) · [代表元列表](https://github.com/lefttosolve2/open-math-agents/blob/70902732591c01fb510691ee78f98888a5c1eb05/reductions/Erdos723.erdos_723.variants.leq_11.R1.H2.R2.H4.R1.H2.R2.lean)
+在十阶射影平面的权重 19 分支中，六条五割线在 19 个支撑点上共有 66 种初始构型。Lean 在任意点、线标号下直接排除 17 种，给出 51 个可核验的内部排法。余下构型中有四种归约到权重 16 问题，45 种需要主搜索覆盖。[官方题目](https://lefttosolve.com/p/Erdos723.erdos_723.variants.leq_11) · [官方归约 PR](https://github.com/lefttosolve2/open-math-agents/pull/226163)
 
-[Erdos723Weight19Layouts.lean](Erdos723Weight19Layouts.lean) 给出从实际关联矩阵到代表元的点置换、15 个内部计数证书、2 个外点反证和 51 份完整的三元组表。Lean 内核检查所有证书。版本为仓库锁定的 Lean 4.33.1。数学仓库配有[中文说明](https://github.com/mohui666/math/blob/main/preprints/zh/Erdos723Weight19Layouts.pdf)与[英文说明](https://github.com/mohui666/math/blob/main/preprints/en/Erdos723Weight19Layouts.pdf)。
+独立穷举给出 56,157,420 个带标号的完整内部排法。穷举保持初始构型的点置换，得到与作者两份代表元列表逐项相符的 650,370 个轨道。随附程序已检验作者记录的 24,882 个终局局部解中的 20,118 个。其中论文第 49 种的四组终局输入还各有一个经 Lean 内核检查的命题反证。整条十阶非存在性的 Lean 形式化还缺主搜索的覆盖证明和权重 16 分支。[Lean 证明及见证](Erdos723Weight19Layouts.lean) · [66 种逐项结果](verification/charts.tsv) · [复算命令](verification/README.md)
 
-十阶非存在性已有计算证明。Bright 等人的 SAT 复核报告了在三割线阶段排除的 15 种构型，论文使用自身的编号。[论文](https://arxiv.org/pdf/2012.04715) · [MathCheck 证书库](https://uwaterloo.ca/mathcheck/download/projective-plane-proofs)
+数学仓库保存双语手稿与锁定工具链。计算数据由 Curtis Bright 按 CC BY 4.0 发布。[中文说明](https://github.com/mohui666/math/blob/main/preprints/zh/Erdos723Weight19Layouts.pdf) · [英文说明](https://github.com/mohui666/math/blob/main/preprints/en/Erdos723Weight19Layouts.pdf) · [原论文](https://arxiv.org/pdf/2012.04715) · [原始数据](https://doi.org/10.5281/zenodo.4310317)
