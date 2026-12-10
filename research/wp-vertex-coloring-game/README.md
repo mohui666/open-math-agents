@@ -29,3 +29,5 @@ The independent Python evaluator uses the original and extended edge lists and r
 Run <code>python3 recompute.py</code> from this directory to reproduce [all twelve finite checks](independent.json). The [search for the eight-vacancy witness](eight.py) uses minimax on color lists. For Lean use the registry's pinned toolchain, the registered statement, its base reduction and its R1.H2.R2 module. Build <code>GameDecision.lean</code> before its two importers.
 
 The [connectivity verifier](verify_connectivity.py) independently checks all vertex deletions of size below $m$ for 36 examples with $m=1,2,3$. In each test it checks all surviving vertex pairs are at distance at most three. Run <code>python3 verify_connectivity.py</code> from this directory.
+
+[ResilientCore.lean](ResilientCore.lean) proves the short-walk lemma used in the connectivity construction. When all fixed classes have at least $m$ vertices and every blank touches a full fixed class, every two surviving vertices have a walk of length at most three after deleting fewer than $m$ vertices, under the stated complete adjacency between distinct fixed classes.

@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesetrue
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{外切多边形与单纯形的旋转不变测度}{MathOverflow 211376}{凸几何}
+\paperAbstract{在外切于同一个圆的凸 $m$ 边形中，正 $m$ 边形使每一种旋转不变 Borel 测度取最小值。平面上可以逐圆计算。在各维单纯形上，一个紧性论证可将 Jin、Li、Tan、Wang 关于局部有限测度的结果推广到任意旋转不变 Borel 测度。}
+
+\begin{theorem}\label{thm:gap}
+设凸 $m$ 边形（$m\ge3$）的每条边均与以原点为圆心、半径为 $r>0$ 的圆相切。对每个同心圆，正 $m$ 边形所占的圆心角总量最小。在正 $m$ 边形的外接圆上取等号，恰好刻画了正多边形。
+\end{theorem}
+\begin{proof}
+按逆时针次序，记相邻两条边的单位外法向量之间的夹角为 $g_1,\ldots,g_m$。各角小于 $\pi$，总和为 $2\pi$。半径 $s\le r$ 的圆全部位于多边形内。对 $s>r$，每条边排除以其法向为中心、半角为 $\theta=\arccos(r/s)$ 的开弧。两相邻法向之间，留下的圆心角为 $(g_i-2\theta)_+$，其中 $u_+=\max(u,0)$。所以
+\begin{equation}\label{eq:gap}
+\sum_i (g_i-2\theta)_+\ \ge\ (2\pi-2m\theta)_+.
+\end{equation}
+右边恰是正多边形留下的圆心角总量。取 $s=r/\cos(\pi/m)$，右边为零。等号要求每个 $g_i\le2\pi/m$；根据角度总和，每个都必须等于 $2\pi/m$。
+\end{proof}
+
+对有限旋转不变测度，把多边形的指示函数按所有旋转取平均，所得函数在每个圆上恰为多边形所占的角度比例。积分即得测度比较，测度可以集中在某一个圆或原点。对一般旋转不变测度 $\mu$，只须考虑比较多边形 $P$ 的测度有限的情形。若 $P$ 不规则，某个 $g_i>2\pi/m$，对应顶点到原点的距离为 $r/\cos(g_i/2)>r/\cos(\pi/m)$。因此，$P$ 有内点位于正多边形外接圆之外。旋转 $P$ 的内部可以覆盖整个闭外接圆盘 $D$；紧性给出有限子覆盖，故 $\mu(D)<\infty$。对限制测度 $\mu|_D$ 应用上述比较即可。
+
+\begin{theorem}\label{thm:arbitrary}
+在具有相同中心内切球的 $d$ 维单纯形 $Q$ 中，正单纯形 $T$ 对任意旋转不变 Borel 测度均取最小值。
+\end{theorem}
+\begin{proof}
+对局部有限测度，这是 Jin、Li、Tan、Wang 的推论 4.6。下面去掉局部有限条件。一维时两条线段重合。设 $d\ge2$，记顶点为 $v_i$、对面单位外法向量为 $u_i$、原点的重心坐标为 $\lambda_i>0$。由 $\sum_i\lambda_i v_i=0$ 及各对面的切平面方程，
+\[
+\langle u_i,v_i\rangle=-r(1-\lambda_i)/\lambda_i.
+\]
+若所有顶点满足 $\|v_i\|\le dr$，则每个 $\lambda_i\ge1/(d+1)$。它们的和为一，所以全部相等。柯西不等式取等给出 $v_i=-dr\,u_i$，其他面的方程给出 $\langle u_i,u_j\rangle=-1/d$（$i\ne j$），故 $Q$ 为正单纯形，可旋转至 $T$。其余情形下，$Q$ 有内点的模长大于 $T$ 的外接球半径 $dr$。由凸性，旋转 $Q$ 的内部可以覆盖半径 $dr$ 的闭球。沿用平面的有限子覆盖论证，若 $\mu(Q)<\infty$，便可把测度限制到这个闭球，再应用推论 4.6。
+\end{proof}
+Lean 文件核验了式 \eqref{eq:gap} 的不等式及临界等号条件。其余几何与测度推理见上文。
+\sources{\href{https://lefttosolve.com/p/mo-211376}{登记命题}\enspace\textperiodcentered\enspace
+\href{https://arxiv.org/html/2612.06442v2\#S4.SS4}{Jin 等，第 4.4 节}}
+\end{document}
