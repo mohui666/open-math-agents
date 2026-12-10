@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\newif\ifChinese\Chinesefalse
+\usepackage{mathpaper}
+\begin{document}
+\paperTitle{Radial measures of circumscribed polygons and simplices}{MathOverflow 211376}{Convex geometry}
+\paperAbstract{The regular tangential polygon minimizes every rotation-invariant Borel measure at fixed inradius and number of sides. We prove the planar comparison directly on each circle. For simplices in every dimension, a compactness argument extends a recent theorem of Jin, Li, Tan and Wang from locally finite measures to arbitrary invariant Borel measures.}
+
+\begin{theorem}\label{thm:gap}
+Let $P$ be a convex polygon with $m\ge3$ sides tangent to the disk of radius $r>0$ about the origin. Among these polygons the regular one minimizes the angular length occupied on every concentric circle. Equality at its circumradius characterizes regularity.
+\end{theorem}
+\begin{proof}
+Let $g_1,\ldots,g_m$ be the cyclic gaps between successive outward unit normals. They sum to $2\pi$ and each is less than $\pi$. The circle of radius $s\le r$ is entirely inside. If $s>r$, each side excludes the open arc of half-angle $\theta=\arccos(r/s)$ about its normal. Between consecutive normals the remaining angular length is $(g_i-2\theta)_+$, where $u_+=\max(u,0)$. Summing gives
+\begin{equation}\label{eq:gap}
+\sum_i(g_i-2\theta)_+\ \ge\ (2\pi-2m\theta)_+.
+\end{equation}
+The right side is the regular polygon's angular length. At $s=r/\cos(\pi/m)$ it vanishes. Equality then requires every $g_i\le2\pi/m$; the sum forces equality for every $i$.
+\end{proof}
+
+For a finite rotation-invariant measure, averaging the indicator of the polygon over all rotations gives its uniform angular fraction on each circle. Integration proves the measure comparison, including for measures carried by individual circles or the origin. For an arbitrary such measure $\mu$, only the case $\mu(P)<\infty$ needs attention. Unless the polygon is regular, one gap exceeds $2\pi/m$; its vertex lies at distance $r/\cos(g_i/2)>r/\cos(\pi/m)$. Hence the polygon has an interior point beyond the regular circumradius. Rotations of its interior cover the closed regular circumdisk $D$, which is compact, so finitely many suffice. Thus $\mu(D)<\infty$ and the preceding argument applies to $\mu|_D$.
+
+\begin{theorem}\label{thm:arbitrary}
+The regular simplex $T$ minimizes every rotation-invariant Borel measure among $d$-simplices $Q$ with the same centered inball.
+\end{theorem}
+\begin{proof}
+For locally finite measures this is Corollary 4.6 of Jin, Li, Tan and Wang. We remove the finiteness hypothesis. For $d=1$ the intervals coincide. In higher dimensions let $v_i$ be the vertices, $u_i$ the outward unit normals to their opposite facets and $\lambda_i>0$ the barycentric coordinates of the origin. The identity $\sum_i\lambda_i v_i=0$ gives
+\[
+\langle u_i,v_i\rangle=-r(1-\lambda_i)/\lambda_i.
+\]
+If all $\|v_i\|\le dr$, then every $\lambda_i\ge1/(d+1)$. Their sum is one, so all are equal. Equality in Cauchy's inequality now gives $v_i=-dr\,u_i$, and the other facet equations give $\langle u_i,u_j\rangle=-1/d$ for $i\ne j$. Hence $Q$ is regular and a rotation identifies the two simplices. Otherwise an interior point of $Q$ lies beyond radius $dr$, the circumradius of $T$. By convexity, rotations of the interior of $Q$ cover the closed ball of radius $dr$. As in the planar argument, when $\mu(Q)<\infty$ we can restrict to this ball and apply the cited corollary.
+\end{proof}
+The Lean file verifies inequality \eqref{eq:gap} and its critical equality criterion. The geometric and measure-theoretic arguments above are written proofs.
+\sources{\href{https://lefttosolve.com/p/mo-211376}{Registered statement}\enspace\textperiodcentered\enspace
+\href{https://arxiv.org/html/2612.06442v2\#S4.SS4}{Jin et al., Section 4.4}}
+\end{document}

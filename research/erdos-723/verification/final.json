@@ -1,0 +1,121 @@
+[
+  {
+    "paper": 1,
+    "assumption_sets": 310,
+    "formula_sha256": "22bd286a577a15b34666c966bcdd3dda1a697f22896b7aff4a4662ba0b8c11d6",
+    "assumptions_sha256": "aa6ad37ac1c982ef0a560cb5d9f7eb1d3a19cf43dfb31110a47a8e10c9c7323a",
+    "verified": true
+  },
+  {
+    "paper": 2,
+    "assumption_sets": 143,
+    "formula_sha256": "6f70acddb5c74cc02e178049c67ac06497b6b2d05e9bd4bdf6595af46413949d",
+    "assumptions_sha256": "45a2b4a579327d9c16efadf415273a4577ee98c371fb3364fb9d55f501da458a",
+    "verified": true
+  },
+  {
+    "paper": 3,
+    "assumption_sets": 935,
+    "formula_sha256": "42a76c70ee7432e4198b9bb444b907404a68a855bd641a9a659f3dfede6167ff",
+    "assumptions_sha256": "8c9c83fe5708bfa593552fb2d8f1f7c9cd82be16bcb3ee6014ea2eb6febce3b0",
+    "verified": true
+  },
+  {
+    "paper": 5,
+    "assumption_sets": 91,
+    "formula_sha256": "ad740020200196ec0fd8aae4a9432459e13da60ea78a72959790c602d2d4a9f0",
+    "assumptions_sha256": "d35368e39ef050e4896b452d4d61cce89b238ad7acd1d1b4cc6bb4b03a6dbebf",
+    "verified": true
+  },
+  {
+    "paper": 6,
+    "assumption_sets": 1724,
+    "formula_sha256": "69335630a298802a5bc8000517fb9c60c9145e7ec4e46ead05fb23481e2da838",
+    "assumptions_sha256": "6581921cfd8600b3322044f854bc6cb94e3f0bffb392e279f79f0b2b43c2b5ee",
+    "verified": true
+  },
+  {
+    "paper": 7,
+    "assumption_sets": 3165,
+    "formula_sha256": "76c7ac6080e290a5db061758dd0264d27b42ee501c9a0426aadf0a99e66874cd",
+    "assumptions_sha256": "53412640162bf8390070ef61fa416268796a8436d2681fef13855fe40ce84142",
+    "verified": true
+  },
+  {
+    "paper": 8,
+    "assumption_sets": 1367,
+    "formula_sha256": "f596014b78e6d935d9544382fa40fdb33782ad581ce7320716a1a62695b7d335",
+    "assumptions_sha256": "8b8002627ae8698394af752e191c46d44f3552daa9acea4e3244a40dc9a23e36",
+    "verified": true
+  },
+  {
+    "paper": 12,
+    "assumption_sets": 2779,
+    "formula_sha256": "20c2ac7643fc687e9c440d07367be1a189561a38a60a3a558e5cf76362fefefa",
+    "assumptions_sha256": "b3e1ca210104aef8ba12c4fc044619d17ca11303c0282832478395fcad26cd74",
+    "verified": true
+  },
+  {
+    "paper": 13,
+    "assumption_sets": 1175,
+    "formula_sha256": "7e23e70c7b37e492f37a736ab57c87596f9b1d381d260f0f398bc6f216a63fab",
+    "assumptions_sha256": "1449f4f58874531c09a708a2ce04c0ec2162ff79527398f6adedcbfa31d785e5",
+    "verified": true
+  },
+  {
+    "paper": 15,
+    "assumption_sets": 2173,
+    "formula_sha256": "ba3e331ac884e587b0868b0011cb24cb4f5eb3f73e303c5743ecf833d688c369",
+    "assumptions_sha256": "0d6ea43f8ee5b8d59754f8cbb6ae9a75e8eaa934d2e70ff233a3586d0745f144",
+    "verified": true
+  },
+  {
+    "paper": 20,
+    "assumption_sets": 366,
+    "formula_sha256": "e49945877b7a90f73cae4c421a703da22e325347afa660bbe9aa9a7be68bf521",
+    "assumptions_sha256": "d865b2f3745406b54e1e1dc604af846f8eb9bd7d6ca459abca6e4cf35905ef10",
+    "verified": true
+  },
+  {
+    "paper": 21,
+    "assumption_sets": 105,
+    "formula_sha256": "93f7d250e918c2cb0d60c2169fba26d4c6e56130bd3c9d6377c537884131bfd9",
+    "assumptions_sha256": "69ef0960845b7a16de480097840db439309821620d7d91cdfee177b847fc573c",
+    "verified": true
+  },
+  {
+    "paper": 22,
+    "assumption_sets": 2701,
+    "formula_sha256": "566ab4240b3abe29f5878b77acd27acf369d29bf9add678872ca7f51133ac846",
+    "assumptions_sha256": "1450cd63628bfaa117a6f977f6bac50619ac4c3668b8cea7c664d415e393333a",
+    "verified": true
+  },
+  {
+    "paper": 24,
+    "assumption_sets": 1274,
+    "formula_sha256": "d3a4f4906133e677b773b74dd490150ecd079122f89b38df56e3b255a96ad300",
+    "assumptions_sha256": "1e9d6d9f1e0c73906364ea2caf88b0c1ae9f82e06c2042eb17d28ff797fde039",
+    "verified": true
+  },
+  {
+    "paper": 25,
+    "assumption_sets": 1348,
+    "formula_sha256": "d721195fe5ad97fa6236f87bc6651236d65ad8a2cadd064bae4831299e0a5779",
+    "assumptions_sha256": "f17c983cdd8d86d671309b08d3eaa7ee95803d7da9a437713180be3d4f5b3178",
+    "verified": true
+  },
+  {
+    "paper": 49,
+    "assumption_sets": 4,
+    "formula_sha256": "a3440decf02c506d6d49db5eda4ccda8a0ac852d16f0c5e1497f909398b650b9",
+    "assumptions_sha256": "8e86d8ccdeb96e519aae0ea31e7126a471bcaceb93ac8a2c0bdd2d72cf4cc286",
+    "verified": true
+  },
+  {
+    "paper": 50,
+    "assumption_sets": 458,
+    "formula_sha256": "4461e9cf34fa9253ec38fbe107724510a5ee42160771e348b0e323ca3286499c",
+    "assumptions_sha256": "e5964fc8ea59fff3a0a88d6d1d9aca0d792ef0da87508a6f6b2155b78a8c1c21",
+    "verified": true
+  }
+]
