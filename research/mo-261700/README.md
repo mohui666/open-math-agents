@@ -18,3 +18,11 @@ For x<1 the logarithmic slope with respect to t equals
 It has opposite signs at the rational endpoints 0.39762480870 and 0.39762480872. The accompanying exact-rational check uses the atanh series for log and Machin's formula for π, and bounds the maximum score between 0.1130961572 and 0.1130961573. The notch takes about 0.715499606 of each outer side. Equality cases differ only by similarities, reflection and choice of corner. This is an analytic proof with a rational verifier for the decimal enclosure. The Lean reduction for general Jordan regions is separate.
 
 The rational interval can be replayed with <code>python3 lshape_optimum.py</code>. For the general Jordan case, the [Lean reduction](../../reductions/mo-261700.R1.H2.R1.lean) proves convergence of invisible-pair mass along decreasing compact sets. It leaves two hypotheses, the rational-polygon bound and perimeter-preserving rational outer approximation. [Original symmetric-family calculation](https://mathoverflow.net/questions/261700/shape-that-balances-isoperimetric-ratio-with-invisibility)
+
+## A bound before computing the escape probability
+
+The two outer arms have areas $WHc(1-d)$ and $WHd(1-c)$. Only ordered pairs in opposite arms can escape. Write $s=\sqrt{cd}$. Using $(1-c)(1-d)\le(1-s)^2$ and $4WH\le(W+H)^2$ therefore bounds the score by
+$$
+\frac{\pi}{2}\frac{s^2(1-s)}{1+s}\le\frac{\pi}{2}\left(\frac{\sqrt5-1}{2}\right)^5<0.142.
+$$
+The derivative of the rational factor is $2s(1-s-s^2)/(1+s)^2$. For three equal squares in an L-shape, the two arms account for $2/9$ of all ordered pairs and the conditional escape probability is $Q(1)=1/2$. This gives invisibility $1/9$ and score $\pi/48$.
