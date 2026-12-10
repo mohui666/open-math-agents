@@ -8,7 +8,7 @@ Antamansid reported two counterexamples on ten vertices. The original certificat
 
 ## Extensions
 
-Starting from Antamansid's three-color graph, add one blank vertex 10 with neighbors 0, 2 and 9. The resulting eleven-vertex position has eight vacancies. Alice wins the original Bob-turn position. After Bob uses fresh color 3 on vertex 6, Alice loses. The new proof imports Antamansid's evaluator. [Eight-vacancy certificate](EightBlanks.lean)
+Starting from Antamansid's three-color graph, add one blank vertex 10 with neighbors 0, 2 and 9. The resulting eleven-vertex position has eight vacancies. Alice wins the original Bob-turn position. After Bob uses fresh color 3 on vertex 6, Alice loses. The [finite minimax replay](recompute.py) evaluates each reachable position and proves the two game outcomes by backward induction on the number of vacancies. In this archive the eight-vacancy witness is verified by the executable search.
 
 The seven- and eight-vacancy witnesses give reversals with every number of vacancies at least seven and every original palette size at least three. The six-vacancy witness works for all original palette sizes at least four. To increase the palette, add one precolored vertex per new old color and make it adjacent to all original blanks. Its color can never appear on those blanks, so their legal game tree is unchanged. To add two vacancies, add a pair of isolated blank vertices. Whenever the opponent uses one, the player with the winning strategy immediately colors its partner and resumes the original strategy.
 
@@ -26,7 +26,7 @@ The independent Python evaluator uses the original and extended edge lists and r
 | 4 | 6 | 176 | 186 |
 | 3 | 8 | 716 | 706 |
 
-Run <code>python3 recompute.py</code> from this directory to reproduce [all twelve finite checks](independent.json). The [search for the eight-vacancy witness](eight.py) uses minimax on color lists. For Lean use the registry's pinned toolchain, the registered statement, its base reduction and its R1.H2.R2 module. Build <code>GameDecision.lean</code> before its two importers.
+Run <code>python3 recompute.py</code> from this directory to reproduce [all twelve finite checks](independent.json). The [search for the eight-vacancy witness](eight.py) uses minimax on color lists. For Lean use the registry's pinned toolchain, the registered statement, its base reduction and its R1.H2.R2 module. Build <code>GameDecision.lean</code> before <code>AntamansidFour.lean</code>.
 
 The [connectivity verifier](verify_connectivity.py) independently checks all vertex deletions of size below $m$ for 36 examples with $m=1,2,3$. In each test it checks all surviving vertex pairs are at distance at most three. Run <code>python3 verify_connectivity.py</code> from this directory.
 
