@@ -16,3 +16,11 @@ python3 six_check.py --certificates
 ```
 
 The first command reproduces [the summary](six_check.json). The second also prints all 120 certificates. Team notes 2411237, 2411243 and 2411300 record these checks. The companion [Chinese](https://github.com/mohui666/math/blob/main/preprints/zh/NikolovAffine.pdf) and [English](https://github.com/mohui666/math/blob/main/preprints/en/NikolovAffine.pdf) expositions include the two tables.
+
+## Word lengths for simultaneous simple markings
+
+[NikolovRankLength.lean](NikolovRankLength.lean) treats the equal-rank case of the [finite word-length criterion](../../reductions/arxiv-2309.16252.R1.H1.R2.H2.R1.lean). Fix a prime $p\ge5$. If a word in the derived subgroup of the free group agrees with the first generator on every generating $d$-tuple of $\mathrm{PSL}_2(\mathbb F_p)$, its reduced length is at least $2(p-1)$. The proof uses the top row of a product of opposite transvections as a polynomial in one parameter.
+
+Precomposition with an endomorphism generating modulo the common kernel permutes all surjective markings. Hence bounded word length cannot work with exactly $d$ variables, even on the first layer. This leaves the case of more variables open. The proof is independent of the preceding computation and uses only Mathlib. It can be checked with the same Lean toolchain.
+
+The [team note](https://lefttosolve.com/p/arxiv-2309.16252) numbered 2414546 records the argument. The rank restriction alone is also discussed in the earlier [wiki entry on generator rank](https://wiki.lefttosolve.com/api/decl/2359907).
